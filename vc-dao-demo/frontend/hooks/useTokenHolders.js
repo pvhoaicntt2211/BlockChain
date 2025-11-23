@@ -76,8 +76,8 @@ export function useTokenHolders(setStatus) {
         setTokenHolders(holdersData);
 
         if (activeTab === 'holders') {
-          if (holdersData.length > 0) setStatus(`✅ Đã tải ${holdersData.length} người sở hữu`);
-          else setStatus('⚠️ Chưa có người dùng mua token');
+          if (holdersData.length > 0) setStatus(`Đã tải ${holdersData.length} người sở hữu`);
+            else setStatus('Chưa có người dùng mua token');
         }
       } catch (apiError) {
         // Fallback: token mới, thử build holders từ on-chain Transfer logs
@@ -213,23 +213,23 @@ export function useTokenHolders(setStatus) {
           setTokenHolders(holdersData);
 
           if (activeTab === 'holders') {
-            if (holdersData.length > 0) setStatus(`✅ Đã tải ${holdersData.length} người sở hữu (on-chain)`);
-            else setStatus('ℹ️ Chưa có holder; token có thể vừa được deploy');
+            if (holdersData.length > 0) setStatus(`Đã tải ${holdersData.length} người sở hữu (on-chain)`);
+            else setStatus('Chưa có holder; token có thể vừa được deploy');
           }
         } catch (fallbackError) {
           // If on-chain fallback fails, keep silent and show friendly message
           console.error('Token holders on-chain fallback failed', fallbackError);
           const holdersData = [];
           setTokenHolders(holdersData);
-          if (activeTab === 'holders') {
-            setStatus('ℹ️ Token mới deploy, chưa có dữ liệu holder từ explorer. Mua token để trở thành holder đầu tiên!');
+            if (activeTab === 'holders') {
+            setStatus('Token mới deploy, chưa có dữ liệu holder từ explorer. Mua token để trở thành holder đầu tiên!');
           }
         }
       }
     } catch (error) {
       console.error('Load holders error', error);
       if (activeTab === 'holders') {
-        setStatus('ℹ️ Token mới, explorer đang index. Quay lại sau hoặc mua token để thấy balance của bạn!');
+        setStatus('Token mới, explorer đang index. Quay lại sau hoặc mua token để thấy balance của bạn!');
       }
     } finally {
       setIsLoadingHolders(false);

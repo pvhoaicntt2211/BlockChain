@@ -7,11 +7,11 @@ import { ethers } from 'ethers';
 export function useTokenRefund(contracts, account, setStatus, setIsLoading, proposals = [], onSuccess = null, getCurrentRound = null) {
   const refund = useCallback(async ({ tokenAmount }) => {
     if (!contracts?.treasury || !contracts?.token) {
-      setStatus && setStatus('❌ Contracts chưa sẵn sàng');
+      setStatus && setStatus('Contracts chưa sẵn sàng');
       return null;
     }
     if (!account) {
-      setStatus && setStatus('❌ Vui lòng kết nối ví');
+      setStatus && setStatus('Vui lòng kết nối ví');
       return null;
     }
 
@@ -22,7 +22,7 @@ export function useTokenRefund(contracts, account, setStatus, setIsLoading, prop
         if (!round || round.isFinished) {
           // Cho phép refund khi không có đợt active hoặc đợt đã kết thúc (early-win/hết 7 ngày)
         } else {
-          setStatus && setStatus('❌ Không thể rút tiền khi có đề xuất đang vote');
+          setStatus && setStatus('Không thể rút tiền khi có đề xuất đang vote');
           return null;
         }
       } else {
@@ -34,7 +34,7 @@ export function useTokenRefund(contracts, account, setStatus, setIsLoading, prop
           return (isPending || isVoting) && !p.executed;
         });
         if (activeProposal) {
-          setStatus && setStatus('❌ Không thể rút tiền khi có đề xuất đang vote');
+          setStatus && setStatus('Không thể rút tiền khi có đề xuất đang vote');
           return null;
         }
       }
@@ -43,7 +43,7 @@ export function useTokenRefund(contracts, account, setStatus, setIsLoading, prop
     try {
       const amountNum = parseFloat(String(tokenAmount || '').trim());
       if (!amountNum || amountNum <= 0) {
-        setStatus && setStatus('❌ Nhập số VCDAO > 0');
+        setStatus && setStatus('Nhập số VCDAO > 0');
         return null;
       }
 
@@ -52,13 +52,13 @@ export function useTokenRefund(contracts, account, setStatus, setIsLoading, prop
       const tokenAmountWei = ethers.utils.parseUnits(amountNum.toString(), decimals);
       const bal = await contracts.token.balanceOf(account);
       if (bal.lt(tokenAmountWei)) {
-        setStatus && setStatus('❌ Vượt quá số VCDAO đang sở hữu');
+        setStatus && setStatus('Vượt quá số VCDAO đang sở hữu');
         return null;
       }
 
       // Ước tính số CFLR nhận về chỉ để hiển thị: 1 VCDAO = 0.001 CFLR => refund 90%
       const cflr = amountNum * 0.001 * 0.9;
-      setStatus && setStatus(`🔄 Đang hoàn tiền ~ ${cflr} CFLR...`);
+      setStatus && setStatus(`Đang hoàn tiền ~ ${cflr} CFLR...`);
 
       setIsLoading && setIsLoading(true);
 
@@ -66,42 +66,42 @@ export function useTokenRefund(contracts, account, setStatus, setIsLoading, prop
       const allowance = await contracts.token.allowance(account, contracts.treasury.address);
       if (allowance.lt(tokenAmountWei)) {
         const txApprove = await contracts.token.approve(contracts.treasury.address, tokenAmountWei);
-        setStatus && setStatus(`⏳ Approve TX: ${txApprove.hash}`);
+        setStatus && setStatus(`Approve TX: ${txApprove.hash}`);
         await txApprove.wait();
       }
 
       // Gọi refund trên Treasury
       const tx = await contracts.treasury.refund(tokenAmountWei, { gasLimit: 300000 });
-      setStatus && setStatus(`⏳ Refund TX: ${tx.hash}`);
+      setStatus && setStatus(`Refund TX: ${tx.hash}`);
       const receipt = await tx.wait();
       if (receipt.status === 1) {
-        setStatus && setStatus('✅ Hoàn tiền thành công');
+        setStatus && setStatus('Hoàn tiền thành công');
         if (onSuccess) {
           await onSuccess();
         }
         return receipt;
       } else {
-        setStatus && setStatus('❌ Giao dịch thất bại');
+        setStatus && setStatus('Giao dịch thất bại');
         return null;
       }
     } catch (e) {
       console.error('Refund error:', e);
       if (e.code === 4001) {
-        setStatus && setStatus('❌ Bạn đã hủy giao dịch');
+        setStatus && setStatus('Bạn đã hủy giao dịch');
       } else if (e.reason) {
         // Ethers v5 revert reason
-        setStatus && setStatus(`❌ Contract revert: ${e.reason}`);
+        setStatus && setStatus(`Contract revert: ${e.reason}`);
       } else if (e?.error?.message) {
-        setStatus && setStatus(`❌ Lỗi: ${e.error.message}`);
+        setStatus && setStatus(`Lỗi: ${e.error.message}`);
       } else if (e.message && e.message.includes('insufficient funds')) {
-        setStatus && setStatus('❌ Treasury không đủ CFLR để hoàn tiền');
+        setStatus && setStatus('Treasury không đủ CFLR để hoàn tiền');
       } else if (e.message && e.message.includes('execution reverted')) {
         // Extract revert reason if possible
         const match = e.message.match(/execution reverted: (.+?)"/);
         const reason = match ? match[1] : 'Contract execution failed';
-        setStatus && setStatus(`❌ ${reason}`);
+        setStatus && setStatus(`${reason}`);
       } else {
-        setStatus && setStatus(`❌ Lỗi: ${e.message || e}`);
+        setStatus && setStatus(`Lỗi: ${e.message || e}`);
       }
       return null;
     } finally {

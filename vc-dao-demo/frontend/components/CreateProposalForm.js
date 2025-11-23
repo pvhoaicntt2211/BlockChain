@@ -192,9 +192,9 @@ export default function CreateProposalForm({
     
     // Thông báo kết quả
     if (successCount === validProposals.length) {
-      console.log(`✅ Đã tạo thành công ${successCount} đề xuất!`);
+      console.log(`Đã tạo thành công ${successCount} đề xuất!`);
     } else {
-      console.log(`⚠️ Tạo thành công ${successCount}/${validProposals.length} đề xuất`);
+      console.log(`Tạo thành công ${successCount}/${validProposals.length} đề xuất`);
     }
   };
   
@@ -205,7 +205,7 @@ export default function CreateProposalForm({
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold">Tạo Đề Xuất Đầu Tư</h2>
         <div className="text-sm">
-          <span className={`font-semibold ${remainingProposals > 0 ? 'text-green-400' : 'text-red-400'}`}>
+          <span className={`font-semibold ${remainingProposals > 0 ? 'text-slate-700' : 'text-slate-500'}`}>
             {userProposalCount}/{maxProposals}
           </span>
           <span className="text-gray-400 ml-1">
@@ -215,12 +215,12 @@ export default function CreateProposalForm({
       </div>
       
       {!canCreate && resetReason === 'round_finished' && (
-        <div className="mb-4 bg-purple-900 bg-opacity-30 border border-purple-500 rounded-lg p-4">
+        <div className="mb-4 bg-slate-50 border border-gray-100 rounded-lg p-4">
           <div className="flex items-start space-x-3">
-            <span className="text-2xl">🏁</span>
+            <span className="text-2xl text-slate-400">•</span>
             <div>
-              <p className="text-purple-400 font-semibold mb-1">Đợt đề xuất đã kết thúc</p>
-              <p className="text-purple-300 text-sm">
+              <p className="text-slate-700 font-semibold mb-1">Đợt đề xuất đã kết thúc</p>
+              <p className="text-slate-600 text-sm">
                 Đợt đề xuất hiện tại đã kết thúc {lastWinningProposal ? 
                   `do proposal "${lastWinningProposal.title}" thắng sớm` : 
                   'sau 7 ngày'}.
@@ -232,12 +232,12 @@ export default function CreateProposalForm({
       )}
       
       {!canCreate && resetReason === 'winning' && (
-        <div className="mb-4 bg-orange-900 bg-opacity-30 border border-orange-500 rounded-lg p-4">
+        <div className="mb-4 bg-slate-50 border border-gray-100 rounded-lg p-4">
           <div className="flex items-start space-x-3">
-            <span className="text-2xl">🏆</span>
+            <span className="text-2xl text-slate-400">•</span>
             <div>
-              <p className="text-orange-400 font-semibold mb-1">Đã đạt giới hạn sau lần thắng cuối</p>
-              <p className="text-orange-300 text-sm">
+              <p className="text-slate-700 font-semibold mb-1">Đã đạt giới hạn sau lần thắng cuối</p>
+              <p className="text-slate-600 text-sm">
                 Bạn đã tạo {maxProposals} đề xuất kể từ proposal "{lastWinningProposal?.title}" thắng cuộc. 
                 Cần có proposal thắng mới để reset limit.
               </p>
@@ -247,12 +247,12 @@ export default function CreateProposalForm({
       )}
       
       {!canCreate && resetReason === 'time' && resetDate && (
-        <div className="mb-4 bg-red-900 bg-opacity-30 border border-red-500 rounded-lg p-4">
+        <div className="mb-4 bg-slate-50 border border-slate-100 rounded-lg p-4">
           <div className="flex items-start space-x-3">
-            <span className="text-2xl">⏰</span>
+            <span className="text-2xl text-slate-400">•</span>
             <div>
-              <p className="text-red-400 font-semibold mb-1">Đã đạt giới hạn 7 ngày</p>
-              <p className="text-red-300 text-sm">
+              <p className="text-slate-800 font-semibold mb-1">Đã đạt giới hạn 7 ngày</p>
+              <p className="text-slate-600 text-sm">
                 Bạn đã tạo {maxProposals} đề xuất trong 7 ngày. Có thể tạo lại sau <span className="font-semibold">{resetDate.toLocaleDateString('vi-VN')}</span>
               </p>
             </div>
@@ -261,20 +261,20 @@ export default function CreateProposalForm({
       )}
       
       {!canCreate && resetReason === 'time' && !resetDate && (
-        <div className="mb-4 bg-red-900 bg-opacity-30 border border-red-500 rounded-lg p-4">
-          <p className="text-red-400 text-sm">
-            ⚠️ Bạn đã tạo tối đa {maxProposals} đề xuất trong 7 ngày!
+        <div className="mb-4 bg-slate-50 border border-slate-100 rounded-lg p-4">
+          <p className="text-slate-700 text-sm">
+            Bạn đã tạo tối đa {maxProposals} đề xuất trong 7 ngày!
           </p>
         </div>
       )}
       
       {canCreate && remainingProposals === 1 && (
-        <div className="mb-4 bg-yellow-900 bg-opacity-30 border border-yellow-500 rounded-lg p-4">
+        <div className="mb-4 bg-slate-50 border border-slate-100 rounded-lg p-4">
           <div className="flex items-start space-x-3">
-            <span className="text-2xl">⚠️</span>
+            <span className="text-2xl text-slate-400">•</span>
             <div>
-              <p className="text-yellow-400 font-semibold mb-1">Đề xuất cuối cùng!</p>
-              <p className="text-yellow-300 text-sm">
+              <p className="text-slate-800 font-semibold mb-1">Đề xuất cuối cùng!</p>
+              <p className="text-slate-600 text-sm">
                 Bạn chỉ còn {remainingProposals} đề xuất cuối cùng {resetReason === 'winning' ? 'kể từ lần thắng cuối' : 'trong 7 ngày'}. 
                 Hãy suy nghĩ kỹ!
               </p>
@@ -284,13 +284,13 @@ export default function CreateProposalForm({
       )}
       
       {canCreate && lastWinningProposal && resetReason === 'winning' && remainingProposals > 1 && (
-        <div className="mb-4 bg-green-900 bg-opacity-30 border border-green-500 rounded-lg p-4">
+        <div className="mb-4 bg-slate-50 border border-slate-100 rounded-lg p-4">
           <div className="flex items-start space-x-3">
-            <span className="text-2xl">🎉</span>
+            <span className="text-2xl text-slate-400">•</span>
             <div>
-              <p className="text-green-400 font-semibold mb-1">Limit đã được reset!</p>
-              <p className="text-green-300 text-sm">
-                Proposal "{lastWinningProposal.title}" của bạn đã thắng cuộc! Bạn có thể tạo thêm {remainingProposals} đề xuất.
+              <p className="text-slate-800 font-semibold mb-1">Limit đã được reset!</p>
+              <p className="text-slate-600 text-sm">
+                Proposal "{lastWinningProposal.title}" của bạn đã được đầu tư! Bạn có thể tạo thêm {remainingProposals} đề xuất.
               </p>
             </div>
           </div>
@@ -299,11 +299,11 @@ export default function CreateProposalForm({
       
       <div className="space-y-4 mb-4">
         {proposals.map((proposal, index) => (
-          <div key={proposal.id} className="border border-gray-600 rounded-lg overflow-hidden">
+          <div key={proposal.id} className="border-2 border-slate-300 rounded-lg overflow-hidden shadow-md">
             {/* Header - Clickable */}
             <button
               onClick={() => setExpandedId(expandedId === proposal.id ? null : proposal.id)}
-              className="w-full flex items-center justify-between p-4 bg-gray-700 hover:bg-gray-650 transition-colors"
+              className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-600 hover:to-blue-600 text-white transition-all"
             >
               <span className="font-medium">
                 {proposal.title || `Lựa chọn ${index + 1}`}
@@ -320,51 +320,51 @@ export default function CreateProposalForm({
             
             {/* Expandable Content */}
             {expandedId === proposal.id && (
-              <div className="p-4 bg-gray-800 space-y-4">
+              <div className="p-4 bg-gradient-to-br from-slate-50 to-blue-50 space-y-4">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Tiêu Đề Đề Xuất</label>
+                  <label className="block text-sm font-medium mb-2 text-slate-700">Tiêu Đề Đề Xuất</label>
                   <input
                     type="text"
                     value={proposal.title}
                     onChange={(e) => updateProposal(proposal.id, 'title', e.target.value)}
                     placeholder="vd: Đầu tư vào Startup Web3 Gaming"
-                    className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full bg-white border-2 border-slate-300 rounded-lg px-4 py-2.5 text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Mô Tả</label>
+                  <label className="block text-sm font-medium mb-2 text-slate-700">Mô Tả</label>
                   <textarea
                     value={proposal.description}
                     onChange={(e) => updateProposal(proposal.id, 'description', e.target.value)}
                     placeholder="Mô tả cơ hội đầu tư, đội ngũ và lợi nhuận tiềm năng..."
                     rows="3"
-                    className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full bg-white border-2 border-slate-300 rounded-lg px-4 py-2.5 text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">Địa Chỉ Người Nhận</label>
+                  <label className="block text-sm font-medium mb-2 text-slate-700">Địa Chỉ Người Nhận</label>
                   <div className="relative">
                     <input
                       type="text"
                       value={proposal.recipient}
                       onChange={(e) => updateProposal(proposal.id, 'recipient', e.target.value)}
                       placeholder="0x..."
-                      className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2.5 pr-10 focus:outline-none focus:border-blue-500 transition-colors font-mono text-sm"
+                      className="w-full bg-white border-2 border-slate-300 rounded-lg px-4 py-2.5 pr-10 text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all font-mono text-sm"
                     />
                     {/* Auto validation indicator */}
                     {validatingAddresses.has(proposal.id) && (
                       <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                        <span className="text-blue-400">⏳</span>
+                        <span className="text-slate-400">…</span>
                       </div>
                     )}
                     {addressValidation[proposal.id] && (
                       <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                        <span className={addressValidation[proposal.id].exists ? 'text-green-400' : 'text-red-400'}>
-                          {addressValidation[proposal.id].exists ? '✅' : '❌'}
-                        </span>
-                      </div>
+                          <span className={addressValidation[proposal.id].exists ? 'text-slate-700' : 'text-slate-500'}>
+                            {addressValidation[proposal.id].exists ? '✓' : '✕'}
+                          </span>
+                        </div>
                     )}
                   </div>
                   
@@ -372,15 +372,15 @@ export default function CreateProposalForm({
                   {addressValidation[proposal.id] && (
                     <div className={`mt-2 p-2 rounded text-sm ${
                       addressValidation[proposal.id].exists 
-                        ? 'bg-green-900 bg-opacity-30 border border-green-500 text-green-400'
-                        : 'bg-red-900 bg-opacity-30 border border-red-500 text-red-400'
+                        ? 'bg-slate-50 border border-slate-100 text-slate-700'
+                        : 'bg-slate-50 border border-slate-100 text-slate-700'
                     }`}>
                       {addressValidation[proposal.id].exists ? (
                         <div>
                           <div className="flex items-center gap-2">
-                            <span>✅ Địa chỉ tồn tại</span>
+                            <span>✓ Địa chỉ tồn tại</span>
                           </div>
-                          <div className="text-xs mt-1 text-gray-300">
+                          <div className="text-xs mt-1 text-slate-500">
                             Số dư: {parseFloat(addressValidation[proposal.id].balance).toFixed(4)} CFLR
                             {addressValidation[proposal.id].transactionCount > 0 && 
                               ` • ${addressValidation[proposal.id].transactionCount} giao dịch`
@@ -389,8 +389,8 @@ export default function CreateProposalForm({
                         </div>
                       ) : (
                         <div>
-                          <span>❌ {addressValidation[proposal.id].error || 'Địa chỉ không tồn tại hoặc chưa có hoạt động'}</span>
-                          <div className="text-xs mt-1 text-gray-300">
+                          <span>✕ {addressValidation[proposal.id].error || 'Địa chỉ không tồn tại hoặc chưa có hoạt động'}</span>
+                          <div className="text-xs mt-1 text-slate-500">
                             Địa chỉ cần có số dư &gt; 0 hoặc đã thực hiện giao dịch
                           </div>
                         </div>
@@ -399,16 +399,16 @@ export default function CreateProposalForm({
                   )}
                   
                   {proposal.recipient && ethers.utils.isAddress(proposal.recipient) && !addressValidation[proposal.id] && !validatingAddresses.has(proposal.id) && (
-                    <div className="mt-2 p-2 rounded text-sm bg-blue-900 bg-opacity-30 border border-blue-500 text-blue-400">
-                      🔍 Đang tự động kiểm tra địa chỉ...
+                    <div className="mt-2 p-2 rounded text-sm bg-slate-50 border border-gray-100 text-slate-600">
+                      Đang kiểm tra địa chỉ...
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="block text-sm font-medium mb-2 text-slate-700">
                     Số Tiền Đầu Tư (CFLR)
-                    <span className="text-xs text-gray-400 ml-2">
+                    <span className="text-xs text-slate-500 ml-2">
                       Tối đa: {treasuryBalance} CFLR
                     </span>
                   </label>
@@ -425,21 +425,15 @@ export default function CreateProposalForm({
                     step="0.01"
                     min="0"
                     max={maxTreasuryAmount}
-                    className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2.5 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full bg-white border-2 border-slate-300 rounded-lg px-4 py-2.5 text-slate-800 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
                   />
                   {parseFloat(proposal.amount) > maxTreasuryAmount && (
-                    <p className="text-xs text-red-400 mt-1">⚠️ Vượt quá số dư Treasury!</p>
+                    <p className="text-xs text-slate-600 mt-1">Vượt quá số dư Treasury!</p>
                   )}
                 </div>
 
                 <div className="flex gap-2 pt-2">
-                  <button
-                    onClick={() => removeProposal(proposal.id)}
-                    className="w-full px-4 bg-red-600 hover:bg-red-700 rounded-lg py-2.5 transition-colors"
-                    title="Xóa"
-                  >
-                    🗑️ Xóa
-                  </button>
+                 
                 </div>
               </div>
             )}
@@ -451,7 +445,7 @@ export default function CreateProposalForm({
       <button
         onClick={addNewProposal}
         disabled={proposals.length >= remainingProposals || !canCreate}
-        className="w-full border-2 border-dashed border-blue-500 rounded-lg py-3 text-blue-400 hover:bg-blue-500 hover:bg-opacity-10 transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+        className="w-full border-2 border-dashed border-slate-200 rounded-lg py-3 text-slate-700 hover:bg-gray-50 transition-all disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
       >
         <span className="text-lg mr-2">+</span> Thêm lựa chọn ({proposals.length}/{canCreate ? remainingProposals : 0})
       </button>
@@ -469,8 +463,8 @@ export default function CreateProposalForm({
         return (
           <div className="mt-4">
             {incompleteCount > 0 && (
-              <div className="mb-2 p-3 rounded bg-yellow-900 bg-opacity-30 border border-yellow-500 text-yellow-400 text-sm">
-                ⚠️ {incompleteCount} đề xuất chưa hoàn tất: Cần điền đầy đủ thông tin và địa chỉ người nhận phải hợp lệ
+              <div className="mb-2 p-3 rounded bg-slate-50 border border-slate-100 text-slate-700 text-sm">
+                {incompleteCount} đề xuất chưa hoàn tất: Cần điền đầy đủ thông tin và địa chỉ người nhận phải hợp lệ
               </div>
             )}
             <button

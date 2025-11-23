@@ -30,15 +30,17 @@ export default function WinningProposals({
     return new Date(b.voteEnd) - new Date(a.voteEnd); // newest first
   });
 
-  if (winningProposals.length === 0) {
+    if (winningProposals.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="w-24 h-24 bg-gray-700 rounded-full mx-auto mb-6 flex items-center justify-center">
-          <span className="text-4xl">🏆</span>
+        <div className="w-24 h-24 bg-slate-100 rounded-full mx-auto mb-6 flex items-center justify-center">
+          <svg className="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
         </div>
-        <h3 className="text-xl font-semibold mb-3 text-gray-300">Chưa có đề xuất nào thắng cuộc</h3>
-        <p className="text-gray-400 mb-6">
-          Các đề xuất thắng cuộc sẽ được hiển thị tại đây
+        <h3 className="text-xl font-semibold mb-3 text-slate-700">Chưa có đề xuất nào được đầu tư</h3>
+        <p className="text-slate-500 mb-6">
+          Các đề xuất đã được đầu tư sẽ được hiển thị tại đây
         </p>
       </div>
     );
@@ -46,10 +48,10 @@ export default function WinningProposals({
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-red-500 text-2xl font-bold">Đề Xuất Đã Thắng Cuộc</h2>
-        <div className="text-sm text-gray-400">
-          {winningProposals.length} đề xuất thắng cuộc
+      <div className="flex justify-between items-center mb-6 ">
+        <h2 className="text-slate-700 text-2xl font-bold">Đề Xuất Đã Đầu Tư</h2>
+        <div className="text-sm text-slate-500">
+          {winningProposals.length} đề xuất đã đầu tư
         </div>
       </div>
       
@@ -62,34 +64,21 @@ export default function WinningProposals({
           return (
             <div 
               key={proposal.id} 
-              className={`bg-gradient-to-r ${
-                isExecuted 
-                  ? 'from-green-900/30 to-emerald-800/30 border-green-500/50' 
-                  : 'from-yellow-900/30 to-orange-800/30 border-yellow-500/50'
-              } border-2 rounded-xl p-6 transition-all duration-200`}
-            >
+              className={`bg-white border border-slate-200 rounded-xl p-6 transition-all duration-200`}>
               {/* Header */}
               <div className="flex justify-between items-start mb-4">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-2">
-                    <span className="text-2xl">
-                      {isExecuted ? '✅' : isEarlyWin ? '⚡' : '🏆'}
+                    <span className="text-2xl -ml-3">
+                      {isExecuted ? '' : isEarlyWin ? '' : ''}
                     </span>
                     <h3 className="text-xl font-semibold">{proposal.title}</h3>
                   </div>
                   <p className="text-gray-400">{proposal.description}</p>
                 </div>
                 <div className="text-right">
-                  <div
-                    className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                      isExecuted
-                        ? 'bg-green-500/20 text-green-400'
-                        : isEarlyWin
-                        ? 'bg-yellow-500/20 text-yellow-400'
-                        : 'bg-blue-500/20 text-yellow-400'
-                    }`}
-                  >
-                    {isExecuted ? '✅ ĐÃ CHUYỂN TIỀN' : isEarlyWin ? '🚀 THẮNG SỚM' : '🏆 THẮNG CUỘC'}
+                  <div className={`px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700`}>
+                    {isExecuted ? 'Đã chuyển tiền' : isEarlyWin ? 'Thắng sớm' : 'Thắng cuộc'}
                   </div>
                 </div>
               </div>
@@ -98,33 +87,31 @@ export default function WinningProposals({
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-sm">
                 <div>
                   <p className="text-gray-400">Người Đề Xuất</p>
-                  <p className="font-mono text-blue-400">{proposal.proposer}</p>
+                  <p className="font-mono text-slate-700">{proposal.proposer}</p>
                 </div>
                 <div>
                   <p className="text-gray-400">Số Tiền</p>
-                  <p className="font-semibold text-yellow-400">
+                  <p className="font-semibold text-slate-700">
                     {(parseFloat(proposal.amount) / Math.pow(10, 18)).toLocaleString(undefined, {maximumFractionDigits: 6})} CFLR
                   </p>
                 </div>
                 <div>
                   <p className="text-gray-400">Người Nhận</p>
-                  <p className="font-mono text-green-400">{proposal.recipient}</p>
+                  <p className="font-mono text-slate-700">{proposal.recipient}</p>
                 </div>
               </div>
 
               {/* Vote Results */}
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-green-400">
-                    ✅ Đồng ý: {getVoterCount(proposal.id)} người
+                  <span className="text-slate-700">
+                    Đồng ý: {getVoterCount(proposal.id)} người
                   </span>
-                  <span className="text-red-400">
-                    ❌ Không đồng ý: 0 người
-                  </span>
+                  
                 </div>
-                <div className="w-full bg-gray-600 rounded-full h-3">
+                <div className="w-full bg-slate-100 rounded-full h-3">
                   <div
-                    className="bg-gradient-to-r from-green-500 to-emerald-400 h-3 rounded-full transition-all duration-500"
+                    className="bg-slate-600 h-3 rounded-full transition-all duration-500"
                     style={{
                       width: `${(() => {
                         const yesCount = getVoterCount(proposal.id);
@@ -145,7 +132,7 @@ export default function WinningProposals({
                     })()}
                   </span>
                   {isEarlyWin && circulatingSupply > 0 && (
-                    <span className="text-yellow-400">
+                    <span className="text-slate-600">
                       ≥ 50% người sở hữu đồng ý
                     </span>
                   )}
@@ -155,16 +142,16 @@ export default function WinningProposals({
               <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
                 <div>
                   <p className="text-gray-400">Trạng Thái</p>
-                  <p className="font-semibold text-green-400">
+                  <p className="font-semibold text-slate-700">
                     {proposal.executed ? 'Đã Chuyển Tiền' : 'Thắng Sớm'}
                   </p>
                 </div>
               </div>
 
               {/* Execute Button or Status */}
-              <div className="pt-4 border-t border-green-600">
+              <div className="pt-4 border-t border-slate-200">
                 {proposal.executed ? (
-                  <div className="flex items-center justify-center space-x-2 text-green-400">
+                  <div className="flex items-center justify-center space-x-2 text-slate-700">
                     <span className="font-semibold">Đã chuyển tiền thành công</span>
                   </div>
                 ) : (() => {
@@ -175,10 +162,8 @@ export default function WinningProposals({
                   
                   return (
                     <div className="space-y-3">
-                      <div className={`flex items-center justify-center space-x-2 ${
-                        canExecute ? 'text-green-400' : 'text-yellow-400'
-                      }`}>
-                        <span className="text-2xl">{canExecute ? '⚡' : ''}</span>
+                      <div className="flex items-center justify-center space-x-2 text-slate-800">
+                        <span className="text-2xl">{canExecute ? '•' : ''}</span>
                         <span className="font-semibold">
                           {canExecute 
                             ? status === 'early-win' 

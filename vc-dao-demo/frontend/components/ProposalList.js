@@ -99,7 +99,7 @@ export default function ProposalList({
   };
   
   const handleNuclearClear = () => {
-    if (confirm('⚠️ XÓA TOÀN BỘ CACHE?\n\nĐiều này sẽ:\n- Xóa tất cả proposals cũ\n- Reset voting history\n- Xóa early-win records\n- Khởi động lại đợt đề xuất mới\n\nBạn có chắc chắn?')) {
+    if (confirm('XÓA TOÀN BỘ CACHE?\n\nĐiều này sẽ:\n- Xóa tất cả proposals cũ\n- Reset voting history\n- Xóa early-win records\n- Khởi động lại đợt đề xuất mới\n\nBạn có chắc chắn?')) {
       // Xóa TẤT CẢ localStorage (toàn bộ cache)
       // XÓA TOÀN BỘ localStorage
       localStorage.clear();
@@ -112,42 +112,20 @@ export default function ProposalList({
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-red-500 text-2xl font-bold">Đề Xuất Đầu Tư</h2>
+        <div className="flex items-center gap-3">
+          <svg className="w-7 h-7 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <h2 className="text-slate-800 text-2xl font-bold">Đề Xuất Đầu Tư</h2>
+        </div>
         <div className="flex space-x-3">
-          <button
-            onClick={handleNuclearClear}
-            className="px-4 py-2 bg-transparent hover:bg-red-500/10 border border-red-500 rounded-lg text-white text-sm font-semibold transition-all duration-200"
-            title="Xóa toàn bộ cache và khởi động lại"
-          >
-            Nuclear Clear
-          </button>
+         
 
-          {/* End current investment round button: always visible, disabled for non-owner */}
-          {typeof window !== 'undefined' && typeof onEndRound === 'function' && (
-            <button
-              onClick={async () => {
-                if (!governorOwner) {
-                  if (!confirm('Chưa xác định owner của Governor. Tiếp tục vẫn có thể thử, nhưng giao dịch có thể revert. Tiếp tục?')) return;
-                }
-                if (confirm('Bạn chắc chắn muốn kết thúc đợt đầu tư ngay lập tức? (chỉ owner mới có quyền thực thi trên chuỗi)')) {
-                  try {
-                    await onEndRound();
-                  } catch (e) {
-                    console.error('End round error:', e);
-                    alert('Lỗi khi kết thúc đợt: ' + (e.message || e));
-                  }
-                }
-              }}
-              className="px-4 py-2 bg-transparent hover:bg-red-500/10 border border-red-500 rounded-lg text-white text-sm font-semibold transition-all duration-200"
-              title={governorOwner ? `Chỉ owner (${governorOwner}) có thể thực thi thành công on-chain. Bạn đang kết nối: ${connectedAccount}` : 'Đang xác định owner...'}
-            >
-              Kết thúc đợt đầu tư
-            </button>
-          )}
+         
 
           <button
             onClick={onCreateClick}
-            className="px-6 py-2 bg-transparent hover:bg-red-500/10 border border-red-500 rounded-lg text-white font-semibold transition-all duration-200"
+            className="px-6 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-semibold transition-all duration-200"
           >
             Đề xuất mới
           </button>
@@ -156,14 +134,17 @@ export default function ProposalList({
       
       {/* Voting Instructions */}
       {proposals.some(p => getProposalStatus(p, circulatingSupply) === 'active') && (
-        <div className="bg-gray-800 rounded-lg p-4 mb-4">
-          <div className="flex items-start space-x-3">     
+        <div className="bg-slate-50 rounded-lg p-4 mb-4">
+          <div className="flex items-start space-x-3">
+            <svg className="w-6 h-6 text-blue-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>     
             <div className="flex-1">
-              <p className="text-white font-semibold mb-1">Cách Thức Bỏ Phiếu</p>
-              <p className="text-gray-400/80 text-sm">
-                Trong 1 đợt đầu tư, bạn chỉ có thể vote <span className="text-yellow-400 font-semibold">1 đề xuất duy nhất</span>. 
-                <span className="text-red-500 font-semibold"> Mỗi người = 1 phiếu</span> (không phụ thuộc số token sở hữu).
-                Đợt kết thúc khi: <span className="text-red-500 font-semibold">hết 7 ngày từ đề xuất đầu tiên</span> hoặc <span className="text-red-500 font-semibold">≥50% người sở hữu đồng ý 1 đề xuất</span>
+              <p className="text-slate-800 font-semibold mb-1">Cách Thức Bỏ Phiếu</p>
+              <p className="text-slate-600 text-sm">
+                Trong 1 đợt đầu tư, bạn chỉ có thể vote <span className="text-slate-700 font-semibold">1 đề xuất duy nhất</span>.
+                <span className="text-slate-700 font-semibold"> Mỗi người = 1 phiếu</span> (không phụ thuộc số token sở hữu).
+                Đợt kết thúc khi: <span className="text-slate-700 font-semibold">hết 7 ngày từ đề xuất đầu tiên</span> hoặc <span className="text-slate-700 font-semibold">≥50% người sở hữu đồng ý 1 đề xuất</span>
               </p>
             </div>
           </div>
@@ -171,19 +152,7 @@ export default function ProposalList({
       )}
       
       {/* Debug Info */}
-      {proposals.length === 0 && (
-        <div className="mb-4 p-3 bg-gray-800/50 border border-gray-700 rounded-lg">
-          <div className="text-xs text-gray-400 space-y-1">
-            <div>🔍 <strong>Debug Info:</strong></div>
-            <div>• Governor Address: {typeof window !== 'undefined' && localStorage.getItem('governor_address')?.substring(0, 20)}...</div>
-            <div>• Total Proposals Loaded: {proposals.length}</div>
-            <div>• Current Round: {currentRound ? 'Active' : 'None'}</div>
-            <div className="mt-2 text-yellow-400">
-              💡 Nếu thấy proposals cũ, hãy nhấn <strong>"Nuclear Clear"</strong> để reset
-            </div>
-          </div>
-        </div>
-      )}
+     
       
       {/* Investment Round Status */}
       {currentRound && (
@@ -210,15 +179,15 @@ export default function ProposalList({
               </div>
             </div>
             <div className="text-right">
-              {currentRound.isFinished ? (
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                  🔒 Đã kết thúc
+                {currentRound.isFinished ? (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+                  Đã kết thúc
                 </span>
               ) : (
-                <div className="text-xs text-blue-300">
+                <div className="text-xs text-slate-600">
                   <div>Kết thúc: {new Date(currentRound.endTime).toLocaleString('vi-VN')}</div>
-                  <div className="text-green-400">🟢 Đang diễn ra</div>
-                  <div className="text-gray-400">
+                  <div className="text-slate-600">Đang diễn ra</div>
+                  <div className="text-slate-500">
                     Còn: {(() => {
                       const timeLeft = currentRound.endTime - currentTime.getTime();
                       if (timeLeft <= 0) return 'Đã hết hạn';
@@ -239,9 +208,9 @@ export default function ProposalList({
             </div>
           </div>
           {currentRound.earlyWinner && (
-            <div className="mt-2 text-xs text-yellow-300">
-              🏆 Kết thúc sớm - Đề xuất #{currentRound.earlyWinner.id} đã thắng
-              <div className="text-gray-400">
+            <div className="mt-2 text-xs text-slate-600">
+              Kết thúc sớm - Đề xuất #{currentRound.earlyWinner.id} đã được phê duyệt
+              <div className="text-slate-500">
                 Thời gian: {new Date(currentRound.actualEndTime).toLocaleString('vi-VN')}
               </div>
             </div>
@@ -250,24 +219,24 @@ export default function ProposalList({
       )}
 
       {/* User Ownership Status */}
-      <div className="bg-gray-800 rounded-lg p-4 mb-4">
+      <div className="bg-slate-50 rounded-lg p-4 mb-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div>
-              <h3 className="text-sm font-medium text-white">Quyền Vote Của Bạn</h3>
-              <p className="text-xs text-gray-400">
-                Sở hữu: <span className="text-yellow-400 font-semibold">{userOwnership.formattedPercentage || '0%'}</span> VCDAO
+              <h3 className="text-sm font-medium text-slate-800">Quyền Vote Của Bạn</h3>
+              <p className="text-xs text-slate-600">
+                Sở hữu: <span className="text-slate-700 font-semibold">{userOwnership.formattedPercentage || '0%'}</span> VCDAO
               </p>
             </div>
           </div>
           <div className="text-right">
             {userOwnership.meetsMinimum ? (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                ✅ Được phép vote
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+                Được phép vote
               </span>
             ) : (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                🚫 Cần ≥1% để vote
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+                Cần ≥1% để vote
               </span>
             )}
           </div>
@@ -286,12 +255,14 @@ export default function ProposalList({
           if (activeProposals.length === 0 && proposals.length === 0) {
             return (
               <div className="text-center py-12">
-                <div className="w-20 h-20 bg-gray-700 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">📝</span>
+                <div className="w-20 h-20 bg-slate-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                  <svg className="w-10 h-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Chưa Có Đề Xuất Nào</h3>
+                <h3 className="text-xl font-semibold mb-2 text-slate-700">Chưa Có Đề Xuất Nào</h3>
                 <p className="text-gray-400 mb-4">Hãy là người đầu tiên tạo đề xuất đầu tư</p>
-                <button onClick={onCreateClick} className="px-6 py-2 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg font-semibold">
+                <button onClick={onCreateClick} className="px-6 py-2 bg-slate-800 text-white rounded-lg font-semibold hover:bg-slate-900">
                   Tạo Đề Xuất Đầu Tiên
                 </button>
               </div>
@@ -301,12 +272,11 @@ export default function ProposalList({
           if (activeProposals.length === 0 && proposals.length > 0) {
             return (
               <div className="text-center py-12">
-                <div className="w-20 h-20 bg-gray-700 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🏆</span>
+                <div className="w-20 h-20 bg-gray-100 rounded-full mx-auto mb-4 flex items-center justify-center">
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Tất cả đề xuất đã kết thúc</h3>
-                <p className="text-gray-400 mb-4">Các đề xuất đã thắng có thể xem trong tab "Đã Thắng"</p>
-                <button onClick={onCreateClick} className="px-6 py-2 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg font-semibold">
+                <p className="text-gray-400 mb-4">Các đề xuất đã thắng có thể xem trong tab "Đã Đầu Tư"</p>
+                <button onClick={onCreateClick} className="px-6 py-2 bg-slate-800 text-white rounded-lg font-semibold hover:bg-slate-900">
                   Tạo Đề Xuất Mới
                 </button>
               </div>
@@ -314,36 +284,22 @@ export default function ProposalList({
           }
 
           return activeProposals.map((proposal) => (
-            <div key={proposal.id} className="bg-gray-700 rounded-xl p-6 border border-gray-600">
+            <div key={proposal.id} className="bg-white rounded-xl p-6 border border-slate-200">
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h3 className="text-xl font-semibold mb-2">{proposal.title}</h3>
                   <p className="text-gray-400">{proposal.description}</p>
                 </div>
                 <div className="text-right">
-                  <div
-                    className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                      getProposalStatus(proposal, circulatingSupply) === 'active'
-                        ? 'bg-green-500/20 text-green-400'
-                        : getProposalStatus(proposal, circulatingSupply) === 'early-win'
-                        ? 'bg-yellow-500/20 text-yellow-400'
-                        : getProposalStatus(proposal, circulatingSupply) === 'succeeded'
-                        ? 'bg-blue-500/20 text-blue-400'
-                        : getProposalStatus(proposal, circulatingSupply) === 'executed'
-                        ? 'bg-purple-500/20 text-purple-400'
-                        : getProposalStatus(proposal, circulatingSupply) === 'pending'
-                        ? 'bg-orange-500/20 text-orange-400'
-                        : 'bg-gray-500/20 text-gray-400'
-                    }`}
-                  >
+                  <div className="px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
                     {(() => {
                       const status = getProposalStatus(proposal, circulatingSupply);
-                      if (status === 'early-win') return '🚀 THẮNG SỚM';
-                      if (status === 'executed') return '✅ ĐÃ CHUYỂN TIỀN';
-                      if (status === 'succeeded') return '🏆 THẮNG CUỘC';
-                      if (status === 'pending') return '⏳ CHỜ BẮT ĐẦU';
-                      if (status === 'active') return '🗳️ ĐANG VOTE';
-                      if (status === 'defeated') return '❌ THUA CUỘC';
+                      if (status === 'early-win') return 'Thắng sớm';
+                      if (status === 'executed') return 'Đã chuyển tiền';
+                      if (status === 'succeeded') return 'Thắng cuộc';
+                      if (status === 'pending') return 'Chờ bắt đầu';
+                      if (status === 'active') return 'Đang vote';
+                      if (status === 'defeated') return 'Thua cuộc';
                       return status.toUpperCase();
                     })()}
                   </div>
@@ -368,14 +324,14 @@ export default function ProposalList({
 
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
-                  <span>Đồng ý: <span className="text-green-400 font-semibold">{getVoterCount(proposal.id)} người</span></span>
-                  <span>Tỷ lệ support: <span className="text-blue-400 font-semibold">
+                  <span>Đồng ý: <span className="text-slate-700 font-semibold">{getVoterCount(proposal.id)} người</span></span>
+                  <span>Tỷ lệ support: <span className="text-slate-700 font-semibold">
                     {circulatingSupply > 0 ? ((getVoterCount(proposal.id) / parseFloat(circulatingSupply)) * 100).toFixed(1) : 0}%
                   </span></span>
                 </div>
                 <div className="w-full bg-gray-600 rounded-full h-3">
                   <div
-                    className="bg-gradient-to-r from-green-500 to-green-400 h-3 rounded-full transition-all duration-500 relative"
+                    className="bg-slate-600 h-3 rounded-full transition-all duration-500 relative"
                     style={{
                       width: `${
                         circulatingSupply > 0
@@ -384,13 +340,13 @@ export default function ProposalList({
                       }%`
                     }}
                   >
-                    {/* 50% threshold indicator */}
-                    <div className="absolute top-0 left-1/2 w-0.5 h-full bg-yellow-400 opacity-60"></div>
+                    {/* 50% threshold indicator (neutral) */}
+                    <div className="absolute top-0 left-1/2 w-0.5 h-full bg-slate-300 opacity-60"></div>
                   </div>
                 </div>
-                <div className="flex justify-between text-xs text-gray-500 mt-1">
+                <div className="flex justify-between text-xs text-slate-500 mt-1">
                   <span>0%</span>
-                  <span className="text-yellow-400">&gt; 50% (thắng sớm)</span>
+                  <span className="text-slate-500">&gt; 50% (thắng sớm)</span>
                   <span>100%</span>
                 </div>
               </div>
@@ -418,18 +374,11 @@ export default function ProposalList({
                       return `${seconds}s`;
                     };
                     
-                    return (
+                        return (
                       <div className="flex-1">
-                        <div className={`p-4 border rounded-lg ${
-                          totalSeconds <= 10 
-                            ? 'bg-green-500/10 border-green-500/30' 
-                            : 'bg-orange-500/10 border-orange-500/30'
-                        }`}>
+                        <div className={`p-4 border rounded-lg bg-slate-50 border-slate-200`}>
                           <div className="text-center">
-                            <div className={`flex items-center justify-center space-x-2 mb-2 ${
-                              totalSeconds <= 10 ? 'text-green-400' : 'text-orange-400'
-                            }`}>
-                              <span className="text-xl">{totalSeconds <= 10 ? '⚡' : '⏳'}</span>
+                            <div className={`flex items-center justify-center space-x-2 mb-2 text-slate-700`}>
                               <span className="font-semibold">
                                 {totalSeconds <= 0 
                                   ? 'Có thể vote ngay!' 
@@ -437,7 +386,7 @@ export default function ProposalList({
                                 }
                               </span>
                             </div>
-                            <div className="text-sm text-gray-400 mb-3">
+                            <div className="text-sm text-slate-500 mb-3">
                               <p>Bắt đầu: {proposal.voteStart.toLocaleString('vi-VN')}</p>
                               <p>Hiện tại: {now.toLocaleString('vi-VN')}</p>
                             </div>
@@ -463,7 +412,7 @@ export default function ProposalList({
                               if (canVote) setSelectedProposal(proposal.id);
                             }}
                             disabled={!canVote}
-                            className="w-4 h-4 text-blue-500 focus:ring-blue-500 disabled:opacity-50"
+                            className="w-4 h-4 text-slate-700 focus:ring-slate-300 disabled:opacity-50"
                           />
                           <label htmlFor={`select-${proposal.id}`} className="text-sm font-medium flex-1">
                             {(() => {
@@ -474,16 +423,16 @@ export default function ProposalList({
                               
                               switch (eligibility.reason) {
                                 case 'already_voted':
-                                  return <span className="text-yellow-400">✅ Bạn đã vote cho đề xuất này</span>;
+                                  return <span className="text-slate-700">Bạn đã vote cho đề xuất này</span>;
                                 case 'already_voted_in_round':
-                                  return <span className="text-red-400">🚫 Bạn đã vote đề xuất khác trong đợt này</span>;
+                                  return <span className="text-slate-500">Bạn đã vote đề xuất khác trong đợt này</span>;
                                 case 'proposal_won':
-                                  return <span className="text-green-400">🏆 Đề xuất đã thắng - không thể vote thêm</span>;
+                                  return <span className="text-slate-700">Đề xuất đã được đầu tư - không thể vote thêm</span>;
                                 case 'insufficient_ownership':
                                   return (
                                     <div className="space-y-1">
-                                      <span className="text-red-400">🚫 Cần sở hữu ít nhất 1% VCDAO để vote</span>
-                                      <div className="text-xs text-gray-400">
+                                      <span className="text-slate-500">Cần sở hữu ít nhất 1% VCDAO để vote</span>
+                                      <div className="text-xs text-slate-500">
                                         Bạn đang sở hữu: {eligibility.ownershipInfo?.formattedPercentage || '0%'}
                                       </div>
                                     </div>
@@ -505,9 +454,9 @@ export default function ProposalList({
                             <button
                               onClick={handleVote}
                               disabled={isLoading}
-                              className="w-full py-3 px-4 rounded-lg font-bold text-lg transition-colors bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                              className="w-full py-3 px-4 rounded-lg font-bold text-lg bg-slate-800 hover:bg-slate-900 text-white disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                              {isLoading ? 'Đang Vote...' : '✅ ĐỒNG Ý VỚI ĐỀ XUẤT NÀY'}
+                              {isLoading ? 'Đang Vote...' : 'ĐỒNG Ý VỚI ĐỀ XUẤT NÀY'}
                             </button>
                           </div>
                         )}

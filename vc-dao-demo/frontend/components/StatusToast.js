@@ -4,30 +4,30 @@ export default function StatusToast({ status, show, onClose }) {
   if (!status || !show) return null;
   
   // Determine toast type and styling
-  const isError = status.includes('❌') || /error|lỗi/i.test(status);
-  const isWarning = status.includes('⚠️');
-  const isSuccess = status.includes('✅') || /thành công|hoàn thành/i.test(status);
+  const isError = /lỗi|thất bại|hủy|không thể|vượt quá|insufficient|contract revert/i.test(status);
+  const isWarning = /chưa|không có|token mới|đang index|không đủ|cảnh báo/i.test(status);
+  const isSuccess = /thành công|hoàn tiền thành công|đã chuyển tiền|thắng/i.test(status);
   
   let toastStyle = '';
   let iconColor = '';
   let borderColor = '';
   
   if (isError) {
-    toastStyle = 'from-red-500/20 to-rose-500/20';
-    iconColor = 'bg-red-500';
-    borderColor = 'border-red-500/50';
+    toastStyle = 'from-slate-100/40 to-slate-100/40';
+    iconColor = 'bg-slate-400';
+    borderColor = 'border-slate-200';
   } else if (isWarning) {
-    toastStyle = 'from-yellow-500/20 to-orange-500/20';
-    iconColor = 'bg-yellow-500';
-    borderColor = 'border-yellow-500/50';
+    toastStyle = 'from-slate-100/30 to-slate-100/30';
+    iconColor = 'bg-slate-400';
+    borderColor = 'border-slate-200';
   } else if (isSuccess) {
-    toastStyle = 'from-green-500/20 to-emerald-500/20';
-    iconColor = 'bg-green-500';
-    borderColor = 'border-green-500/50';
+    toastStyle = 'from-slate-100/20 to-slate-100/20';
+    iconColor = 'bg-slate-400';
+    borderColor = 'border-slate-200';
   } else {
-    toastStyle = 'from-blue-500/20 to-cyan-500/20';
-    iconColor = 'bg-blue-500';
-    borderColor = 'border-blue-500/50';
+    toastStyle = 'from-slate-100/20 to-slate-100/20';
+    iconColor = 'bg-slate-400';
+    borderColor = 'border-slate-200';
   }
   
   return (
@@ -37,8 +37,8 @@ export default function StatusToast({ status, show, onClose }) {
       
       <div className="relative z-10 flex items-center justify-between space-x-4">
         <div className="flex items-center space-x-4 flex-1">
-          <div className={`w-4 h-4 rounded-full animate-pulse ${iconColor} shadow-lg`}></div>
-          <p className="text-sm font-medium text-white flex-1 leading-relaxed">{status}</p>
+          <div className={`w-4 h-4 rounded-full animate-pulse ${iconColor} shadow-sm`}></div>
+          <p className="text-sm font-medium text-slate-800 flex-1 leading-relaxed">{status}</p>
         </div>
         <button 
           onClick={onClose} 

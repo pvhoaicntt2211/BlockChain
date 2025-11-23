@@ -55,25 +55,29 @@ export default function DashboardStats({
   const circPercent = ((parseFloat(circulatingSupply || '0') / parseFloat(totalSupply || '1')) * 100).toFixed(1);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       <StatCard
-        label={<span className="text-red-500">Số Dư CFLR</span>}
+        label={<span className="text-gray-800 font-semibold text-xs">$ Số Dư CFLR</span>}
         value={`${formatNumber(cfrlBalance, 4)} CFLR`}
+        className="border-l-4 border-blue-500"
       />
       <StatCard
-        label={<span className="text-red-500">Quyền Biểu Quyết</span>}
+        label={<span className="text-gray-800 font-semibold text-xs">▣ Quyền Biểu Quyết</span>}
         value={`${formatTokenBalance(tokenBalance)} VCDAO`}
         subLabel={`Raw: ${tokenBalance}`}
+        className="border-l-4 border-teal-500"
       />
       <StatCard
-        label={<span className="text-red-500">Token Đang Lưu Hành</span>}
+        label={<span className="text-gray-800 font-semibold text-xs">▲ Token Đang Lưu Hành</span>}
         value={`${formatTokenBalance(circulatingSupply)} VCDAO`}
         subLabel={`${circPercent}% tổng supply`}
+        className="border-l-4 border-purple-500"
       />
       <StatCard
-        label={<span className="text-red-500">Đề Xuất Đang Hoạt Động</span>}
+        label={<span className="text-gray-800 font-semibold text-xs">■ Đề Xuất Đang Hoạt Động</span>}
         value={activeCount}
-        subLabel={`${winningCount} đã thắng cuộc`}
+        subLabel={`${winningCount} đã đầu tư`}
+        className="border-l-4 border-orange-500"
       />
     </div>
   );

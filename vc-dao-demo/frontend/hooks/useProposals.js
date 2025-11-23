@@ -504,7 +504,7 @@ export function useProposals(contracts, account, setStatus, setIsLoading, onVote
       } else {
         // This branch shouldn't be hit because we start a new round above when needed,
         // but keep a safe fallback log.
-        console.warn(`⚠️ Proposal ${proposal.id} created outside expected round window for round ${currentRound.id}`);
+        console.warn(`Proposal ${proposal.id} created outside expected round window for round ${currentRound.id}`);
       }
     }
     
@@ -766,7 +766,7 @@ export function useProposals(contracts, account, setStatus, setIsLoading, onVote
       // Re-check if the current round is finished
       if (currentRound && currentRound.isFinished) {
         const reason = currentRound.earlyWinner 
-          ? `đề xuất "${currentRound.earlyWinner.title}" đã thắng sớm`
+          ? `đề xuất "${currentRound.earlyWinner.title}" đã được phê duyệt sớm`
           : 'đã hết 7 ngày';
         setStatus(`❌ Không thể tạo đề xuất: Đợt hiện tại đã kết thúc do ${reason}. Vui lòng chờ đợt mới.`);
         if (!skipReload) setIsLoading(false);
@@ -916,7 +916,7 @@ export function useProposals(contracts, account, setStatus, setIsLoading, onVote
           message += 'Bạn đã vote đề xuất khác trong đợt này!';
           break;
         case 'proposal_won':
-          message += 'Đề xuất đã thắng!';
+          message += 'Đề xuất đã được đầu tư!';
           break;
         default:
           message += 'Vui lòng thử lại sau';
@@ -1389,17 +1389,17 @@ export function useProposals(contracts, account, setStatus, setIsLoading, onVote
         if (status === 'succeeded' || status === 'early-win') {
           try {
             const statusMessage = status === 'early-win' 
-              ? `🎉 Đề xuất ${proposal.id} thắng sớm! Vui lòng xác nhận MetaMask...`
-              : `🏆 Đề xuất ${proposal.id} thắng cuộc! Vui lòng xác nhận MetaMask...`;
+              ? `Đề xuất ${proposal.id} thắng sớm. Vui lòng xác nhận MetaMask...`
+              : `Đề xuất ${proposal.id} thắng cuộc. Vui lòng xác nhận MetaMask...`;
             setStatus(statusMessage);
             
             const tx = await contracts.governor.executeProposal(proposal.id);
-            setStatus('⚙️ Đang xử lý giao dịch trên blockchain...');
+            setStatus('Đang xử lý giao dịch trên blockchain...');
             await tx.wait();
             
             const successMessage = status === 'early-win'
-              ? '✅ Đã chuyển tiền thành công cho đề xuất thắng sớm!'
-              : '✅ Đã chuyển tiền thành công cho đề xuất thắng cuộc!';
+              ? 'Đã chuyển tiền thành công cho đề xuất thắng sớm.'
+              : 'Đã chuyển tiền thành công cho đề xuất thắng cuộc.';
             setStatus(successMessage);
             
             // Reload proposals để cập nhật trạng thái

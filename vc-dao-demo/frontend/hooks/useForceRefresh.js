@@ -7,7 +7,7 @@ export const useForceRefresh = (contracts) => {
     
     // Function to force clear all DAO cache
     const forceClearCache = () => {
-      console.log('🧹 Force clearing all DAO cache...');
+      console.log('Force clearing all DAO cache...');
       
       // Clear all DAO-related keys
       const keysToRemove = [
@@ -19,18 +19,18 @@ export const useForceRefresh = (contracts) => {
       
       keysToRemove.forEach(key => {
         localStorage.removeItem(key);
-        console.log(`✅ Removed ${key}`);
+        console.log(`Removed ${key}`);
       });
       
       // Clear user vote keys
       Object.keys(localStorage).forEach(key => {
-        if (key.startsWith('user_voted_')) {
+          if (key.startsWith('user_voted_')) {
           localStorage.removeItem(key);
-          console.log(`✅ Removed ${key}`);
+          console.log(`Removed ${key}`);
         }
       });
       
-      console.log('🎉 All cache cleared!');
+      console.log('All cache cleared!');
     };
     
     // Expose function globally for easy access

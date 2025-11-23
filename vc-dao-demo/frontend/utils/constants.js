@@ -31,7 +31,7 @@ export const NAV_TABS = [
   { id: 'invest', label: 'Mua Token' },
   { id: 'refund', label: 'Rút Tiền' },
   { id: 'proposals', label: 'Đề Xuất' },
-  { id: 'winners', label: 'Đã Thắng' },
+  { id: 'winners', label: 'Đã Đầu Tư' },
   { id: 'create', label: 'Tạo Đề Xuất' },
   { id: 'holders', label: 'Người Sở Hữu' }
 ];
