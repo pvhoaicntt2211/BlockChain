@@ -18,7 +18,7 @@ export default function HeaderBar({ isConnected, account, cfrlBalance, onConnect
                 <h1 className="text-lg font-bold bg-gradient-to-r from-teal-600 to-teal-800 bg-clip-text text-transparent">
                   VC-DAO Fund
                 </h1>
-                <p className="text-xs font-medium" style={{color: 'var(--accent)'}}>Quỹ Đầu Tư Phi Tập Trung</p>
+                
               </div>
             </div>
 

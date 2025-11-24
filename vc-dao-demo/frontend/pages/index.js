@@ -159,6 +159,24 @@ export default function Home() {
   const hasInitializedRef = useRef(false);
   const { checkProposalPermission } = useProposalPermission(tokenBalance, circulatingSupply, () => setShowPermissionModal(true), tokenHolders, account);
 
+  // Auto-detect contract changes and clear cache
+  useEffect(() => {
+    const savedTokenAddress = localStorage.getItem('dao_token_address');
+    const currentTokenAddress = CONTRACT_ADDRESSES.token;
+    
+    if (savedTokenAddress && savedTokenAddress !== currentTokenAddress) {
+      console.log(' Phát hiện contracts mới, đang clear cache...');
+      // Clear all cached data
+      localStorage.clear();
+      sessionStorage.clear();
+      // Reload page để load dữ liệu mới
+      window.location.reload();
+    } else {
+      // Save current address for next check
+      localStorage.setItem('dao_token_address', currentTokenAddress);
+    }
+  }, []);
+
   // Auto-hide status after 7 seconds (longer welcome experience)
   useEffect(() => {
     if (status) {
@@ -324,10 +342,13 @@ export default function Home() {
                               {proposals.filter(p => !shouldHideProposal(p)).length}
                             </div>
                             <div className="text-xs text-slate-500">
-                              {proposals.filter(p => {
-                                const status = p.status || 'active';
-                                return status === 'succeeded' || status === 'executed' || status === 'early-win';
-                              }).length} đã đầu tư
+                              {(() => {
+                                const totalEligible = tokenHolders.filter(h => parseFloat(h.percentage || '0') >= 1).length;
+                                return proposals.filter(p => {
+                                  const status = getProposalStatus(p, totalEligible);
+                                  return status === 'succeeded' || status === 'executed' || status === 'early-win';
+                                }).length;
+                              })()} đã đầu tư
                             </div>
                           </div>
                         </div>
@@ -367,10 +388,13 @@ export default function Home() {
                       {proposals.filter(p => !shouldHideProposal(p)).length}
                     </div>
                     <div className="text-xs text-slate-500">
-                      {proposals.filter(p => {
-                        const status = p.status || 'active';
-                        return status === 'succeeded' || status === 'executed' || status === 'early-win';
-                      }).length} đã đầu tư
+                      {(() => {
+                        const totalEligible = Array.isArray(tokenHolders) ? tokenHolders.filter(h => parseFloat(h.percentage || '0') >= 1).length : 0;
+                        return proposals.filter(p => {
+                          const status = getProposalStatus(p, totalEligible);
+                          return status === 'succeeded' || status === 'executed' || status === 'early-win';
+                        }).length;
+                      })()} đã đầu tư
                     </div>
                   </div>
                 </div>
@@ -636,6 +660,7 @@ export default function Home() {
                       if (checkProposalPermission()) setActiveTab('create');
                     }}
                     circulatingSupply={totalEligible}
+                    totalHolders={totalEligible}
                     hasUserVoted={(proposalId) => {
                       return votedProposals.has(proposalId);
                     }}
@@ -654,15 +679,19 @@ export default function Home() {
               })()}
 
               {/* Winners Tab */}
-              {activeTab === 'winners' && (
-                <WinningProposals
-                  proposals={proposals}
-                  getProposalStatus={(p) => getProposalStatus(p, (Array.isArray(tokenHolders) ? tokenHolders.filter(h => parseFloat(h.percentage || '0') >= 1).length : 0))}
-                  isLoading={isLoading}
-                  circulatingSupply={(Array.isArray(tokenHolders) ? tokenHolders.filter(h => parseFloat(h.percentage || '0') >= 1).length : 0)}
-                  getVoterCount={getVoterCount}
-                />
-              )}
+              {activeTab === 'winners' && (() => {
+                const totalEligible = Array.isArray(tokenHolders) ? tokenHolders.filter(h => parseFloat(h.percentage || '0') >= 1).length : 0;
+                return (
+                  <WinningProposals
+                    proposals={proposals}
+                    getProposalStatus={(p) => getProposalStatus(p, totalEligible)}
+                    isLoading={isLoading}
+                    circulatingSupply={totalEligible}
+                    getVoterCount={getVoterCount}
+                    totalHolders={totalEligible}
+                  />
+                );
+              })()}
 
               {/* Create Proposal Tab */}
               {activeTab === 'create' && (() => {

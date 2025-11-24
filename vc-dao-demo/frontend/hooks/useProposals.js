@@ -1018,6 +1018,10 @@ export function useProposals(contracts, account, setStatus, setIsLoading, onVote
       await tx.wait();
       setStatus('Đã ghi nhận phiếu!');
       
+      // Cache vote status immediately after successful transaction
+      const cacheKey = `voted_${proposalId}_${account.toLowerCase()}`;
+      localStorage.setItem(cacheKey, 'true');
+      
       // Record user vote for this round
       const newUserRoundVotes = { ...userRoundVotes, [proposalId]: account };
       setUserRoundVotes(newUserRoundVotes);
@@ -1260,20 +1264,33 @@ export function useProposals(contracts, account, setStatus, setIsLoading, onVote
     }
 
     const safeHasVoted = async (pid, addr) => {
+      // Check localStorage cache first
+      const cacheKey = `voted_${pid}_${addr.toLowerCase()}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached === 'true') {
+        return true;
+      }
+
       try {
         const p = new Promise(async (resolve) => {
           try {
             const v = await governorReader.hasVoted(pid, addr);
-            resolve(Boolean(v));
+            const result = Boolean(v);
+            // Cache the result if true
+            if (result) {
+              localStorage.setItem(cacheKey, 'true');
+            }
+            resolve(result);
           } catch (e) {
-            resolve(false);
+            // On RPC error, check cache again as fallback
+            resolve(cached === 'true');
           }
         });
-        const t = new Promise(resolve => setTimeout(() => resolve(false), 700));
+        const t = new Promise(resolve => setTimeout(() => resolve(cached === 'true'), 3000));
         const r = await Promise.race([p, t]);
         return Boolean(r);
       } catch {
-        return false;
+        return cached === 'true';
       }
     };
 

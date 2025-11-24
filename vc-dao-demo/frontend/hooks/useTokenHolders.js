@@ -75,9 +75,9 @@ export function useTokenHolders(setStatus) {
         holdersData.sort((a,b) => parseFloat(b.balance) - parseFloat(a.balance));
         setTokenHolders(holdersData);
 
-        if (activeTab === 'holders') {
-          if (holdersData.length > 0) setStatus(`Đã tải ${holdersData.length} người sở hữu`);
-            else setStatus('Chưa có người dùng mua token');
+        // Chỉ hiển thị thông báo nếu không có holder hoặc có lỗi
+        if (activeTab === 'holders' && holdersData.length === 0) {
+          setStatus('Chưa có người dùng mua token');
         }
       } catch (apiError) {
         // Fallback: token mới, thử build holders từ on-chain Transfer logs

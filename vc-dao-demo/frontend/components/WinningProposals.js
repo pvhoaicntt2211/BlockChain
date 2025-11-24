@@ -5,7 +5,8 @@ export default function WinningProposals({
   getProposalStatus,
   isLoading = false,
   circulatingSupply = 0,
-  getVoterCount = () => 0
+  getVoterCount = () => 0,
+  totalHolders = 0
 }) {
   const [currentTime, setCurrentTime] = useState(new Date());
 
@@ -104,38 +105,30 @@ export default function WinningProposals({
               {/* Vote Results */}
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-slate-700">
-                    Đồng ý: {getVoterCount(proposal.id)} người
-                  </span>
-                  
+                  <span className="text-gray-300">Đồng ý: <span className="text-white font-bold">{getVoterCount(proposal.id)} người</span></span>
+                  <span className="text-gray-300">Tỷ lệ support: <span className="text-teal-400 font-bold">
+                    {totalHolders > 0 ? ((getVoterCount(proposal.id) / totalHolders) * 100).toFixed(1) : 0}%
+                  </span></span>
                 </div>
-                <div className="w-full bg-slate-100 rounded-full h-3">
+                <div className="w-full bg-gray-800/60 rounded-full h-4 relative backdrop-blur-sm border border-teal-700/30">
+                  {/* 50% threshold line */}
+                  <div className="absolute top-0 left-1/2 w-0.5 h-full bg-yellow-500/40 z-10"></div>
                   <div
-                    className="bg-slate-600 h-3 rounded-full transition-all duration-500"
+                    className="bg-gradient-to-r from-teal-600 via-teal-500 to-teal-400 h-4 rounded-full transition-all duration-500 shadow-lg shadow-teal-500/40"
                     style={{
-                      width: `${(() => {
-                        const yesCount = getVoterCount(proposal.id);
-                        // Since we only allow YES votes, no count is always 0
-                        const total = yesCount;
-                        return total > 0 ? 100 : 0; // Always 100% if there are votes since we only allow YES votes
-                      })()}%`
+                      width: `${
+                        totalHolders > 0
+                          ? Math.min((getVoterCount(proposal.id) / totalHolders) * 100, 100)
+                          : 0
+                      }%`
                     }}
-                  />
+                  >
+                  </div>
                 </div>
-                <div className="flex justify-between text-xs text-gray-500 mt-1">
-                  <span>
-                    {(() => {
-                      const yesCount = Math.floor(parseFloat(proposal.yesVotes) / Math.pow(10, 21));
-                      const noCount = Math.floor(parseFloat(proposal.noVotes) / Math.pow(10, 21));
-                      const total = yesCount + noCount;
-                      return total > 0 ? `${((yesCount / total) * 100).toFixed(1)}% đồng ý` : '0% đồng ý';
-                    })()}
-                  </span>
-                  {isEarlyWin && circulatingSupply > 0 && (
-                    <span className="text-slate-600">
-                      ≥ 50% người sở hữu đồng ý
-                    </span>
-                  )}
+                <div className="flex justify-between text-xs text-gray-400 mt-1.5">
+                  <span>0%</span>
+                  <span className="text-yellow-500 font-semibold"> 50% </span>
+                  <span>100%</span>
                 </div>
               </div>
 

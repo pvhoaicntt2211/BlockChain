@@ -12,14 +12,14 @@ export default function DashboardStats({
   shouldHideProposal = () => false,
   tokenHolders = [],
 }) {
-  // Sử dụng số lượng token holders thay vì circulating supply để tính early-win
-  const totalHolders = Array.isArray(tokenHolders) ? tokenHolders.length : 0;
+  // Sử dụng số lượng eligible holders (>= 1% token) để tính chính xác
+  const totalEligible = Array.isArray(tokenHolders) ? tokenHolders.filter(h => parseFloat(h.percentage || '0') >= 1).length : 0;
   
   // LOGIC MỚI: Đếm proposals trong đợt đầu tư hiện tại
   
   // 1. Tìm latest winning proposal để xác định đợt mới
   const winningProposals = proposals.filter((p) => {
-    const status = getProposalStatus && getProposalStatus(p, totalHolders);
+    const status = getProposalStatus && getProposalStatus(p, totalEligible);
     return status === 'succeeded' || status === 'executed' || status === 'early-win';
   }).sort((a, b) => b.voteStart - a.voteStart);
 
@@ -29,7 +29,7 @@ export default function DashboardStats({
 
   // 2. Đếm proposals active trong đợt mới (không bao gồm proposals bị ẩn vì đợt có early-win)
   const newRoundActiveProposals = proposals.filter((p) => {
-    const status = getProposalStatus && getProposalStatus(p, totalHolders);
+    const status = getProposalStatus && getProposalStatus(p, totalEligible);
     const isActive = status === 'active' || status === 'pending';
     const isInNewRound = p.voteStart >= newRoundStartTime;
     const shouldHide = shouldHideProposal && shouldHideProposal(p);
@@ -39,18 +39,15 @@ export default function DashboardStats({
   
   // 3. Kiểm tra đợt mới có early-win không
   const newRoundHasEarlyWin = newRoundActiveProposals.some((p) => {
-    const status = getProposalStatus && getProposalStatus(p, totalHolders);
+    const status = getProposalStatus && getProposalStatus(p, totalEligible);
     return status === 'early-win';
   });
   
   // 4. Đếm active proposals để hiển thị
   const activeCount = newRoundHasEarlyWin ? 0 : newRoundActiveProposals.length;
   
-  // 3. Đếm winning proposals
-  const winningCount = proposals.filter((p) => {
-    const status = getProposalStatus && getProposalStatus(p, totalHolders);
-    return status === 'succeeded' || status === 'executed' || status === 'early-win';
-  }).length;
+  // 3. Đếm winning proposals - bao gồm cả proposals đã thắng trong mọi đợt
+  const winningCount = winningProposals.length;
 
   const circPercent = ((parseFloat(circulatingSupply || '0') / parseFloat(totalSupply || '1')) * 100).toFixed(1);
 

@@ -8,6 +8,7 @@ export default function ProposalList({
   isLoading = false,
   onCreateClick,
   circulatingSupply = 0,
+  totalHolders = 0,
   hasUserVoted = () => false,
   canUserVote = () => true,
   getUserOwnership = () => Promise.resolve({ percentage: 0, meetsMinimum: false }),
@@ -50,14 +51,19 @@ export default function ProposalList({
     loadOwnership();
   }, [getUserOwnership]);
 
-  // Load voting eligibility for proposals
+  // Load voting eligibility for proposals with rate limiting
   useEffect(() => {
     const loadEligibility = async () => {
       const eligibilityMap = {};
-      for (const proposal of proposals) {
+      for (let i = 0; i < proposals.length; i++) {
+        const proposal = proposals[i];
         try {
           const eligibility = await getVotingEligibility(proposal.id);
           eligibilityMap[proposal.id] = eligibility;
+          // Add small delay between calls to avoid rate limiting
+          if (i < proposals.length - 1) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+          }
         } catch (error) {
           console.error(`Error loading eligibility for proposal ${proposal.id}:`, error);
           eligibilityMap[proposal.id] = { canVote: false, reason: 'error' };
@@ -324,29 +330,29 @@ export default function ProposalList({
 
               <div className="mb-4">
                 <div className="flex justify-between text-sm mb-2">
-                  <span>Đồng ý: <span className="text-slate-700 font-semibold">{getVoterCount(proposal.id)} người</span></span>
-                  <span>Tỷ lệ support: <span className="text-slate-700 font-semibold">
-                    {circulatingSupply > 0 ? ((getVoterCount(proposal.id) / parseFloat(circulatingSupply)) * 100).toFixed(1) : 0}%
+                  <span className="text-gray-300">Đồng ý: <span className="text-white font-bold">{getVoterCount(proposal.id)} người</span></span>
+                  <span className="text-gray-300">Tỷ lệ support: <span className="text-teal-400 font-bold">
+                    {totalHolders > 0 ? ((getVoterCount(proposal.id) / totalHolders) * 100).toFixed(1) : 0}%
                   </span></span>
                 </div>
-                <div className="w-full bg-gray-600 rounded-full h-3">
+                <div className="w-full bg-gray-800/60 rounded-full h-4 relative backdrop-blur-sm border border-teal-700/30">
+                  {/* 50% threshold line - now visible on parent container */}
+                  <div className="absolute top-0 left-1/2 w-0.5 h-full bg-yellow-500/40 z-10"></div>
                   <div
-                    className="bg-slate-600 h-3 rounded-full transition-all duration-500 relative"
+                    className="bg-gradient-to-r from-teal-600 via-teal-500 to-teal-400 h-4 rounded-full transition-all duration-500 shadow-lg shadow-teal-500/40"
                     style={{
                       width: `${
-                        circulatingSupply > 0
-                          ? Math.min((getVoterCount(proposal.id) / parseFloat(circulatingSupply)) * 100, 100)
+                        totalHolders > 0
+                          ? Math.min((getVoterCount(proposal.id) / totalHolders) * 100, 100)
                           : 0
                       }%`
                     }}
                   >
-                    {/* 50% threshold indicator (neutral) */}
-                    <div className="absolute top-0 left-1/2 w-0.5 h-full bg-slate-300 opacity-60"></div>
                   </div>
                 </div>
-                <div className="flex justify-between text-xs text-slate-500 mt-1">
+                <div className="flex justify-between text-xs text-gray-400 mt-1.5">
                   <span>0%</span>
-                  <span className="text-slate-500">&gt; 50% (thắng sớm)</span>
+                  <span className="text-yellow-500 font-semibold"> 50% (thắng sớm)</span>
                   <span>100%</span>
                 </div>
               </div>
@@ -423,9 +429,9 @@ export default function ProposalList({
                               
                               switch (eligibility.reason) {
                                 case 'already_voted':
-                                  return <span className="text-slate-700">Bạn đã vote cho đề xuất này</span>;
+                                  return <span className="text-white-800 font-semibold"> Bạn đã vote cho đề xuất này</span>;
                                 case 'already_voted_in_round':
-                                  return <span className="text-slate-500">Bạn đã vote đề xuất khác trong đợt này</span>;
+                                  return <span className="text-orange-400">Bạn đã vote đề xuất khác trong đợt này</span>;
                                 case 'proposal_won':
                                   return <span className="text-slate-700">Đề xuất đã được đầu tư - không thể vote thêm</span>;
                                 case 'insufficient_ownership':
